@@ -27,7 +27,7 @@
 | | RU | EN | VI |
 | --- | --- | --- | --- |
 | **Название** | Появление карточек по очереди | Cards appearing one by one | Hiện lần lượt từng thẻ |
-| **Карточка каталога** | Карточки, пункты списка или строки появляются по очереди, а вся группа — за одно и то же время, сколько бы их ни было. | Cards, list items or rows appear one after another, and the whole group takes the same time however many there are. | Thẻ, mục danh sách hoặc hàng hiện lần lượt, và cả nhóm mất cùng một khoảng thời gian dù có bao nhiêu phần tử. |
+| **Карточка каталога** | Карточки, пункты списка или строки появляются по очереди; даже у длинной группы последняя карточка начинает появляться не позже чем через 0,4 секунды. | Cards, list items or rows appear one after another; even in a long group the last card starts within 0.4 seconds. | Thẻ, mục danh sách hoặc hàng hiện lần lượt; kể cả với nhóm dài, thẻ cuối bắt đầu hiện trong vòng 0,4 giây. |
 
 Почему меняем: текущее «Поочерёдное появление элементов» абстрактно («элементов» чего?); EN «Staggered reveal» из первой проверки — жаргон, заменён на понятное описание; VI «Hiện nhóm tuần tự» заменено на «từng thẻ» — яснее и совпадает с RU.
 
@@ -36,10 +36,10 @@
 | Поле | RU | EN | VI |
 | --- | --- | --- | --- |
 | lead | Карточки появляются по очереди, когда группа попадает в видимую область. Проверьте эффект на 3, 12 и 40 карточках, настройте анимацию и скачайте код. | Cards appear one after another as the group enters the visible area. Try it with 3, 12 and 40 cards, customize the animation and download the source. | Các thẻ hiện lần lượt khi cả nhóm đi vào vùng đang xem. Hãy thử với 3, 12 và 40 thẻ, tùy chỉnh hoạt ảnh rồi tải mã nguồn. |
-| demoHelp (**проверить после реализации**) | Выберите 3, 12 или 40 карточек: вся группа появится за одно и то же время. «Показать ещё» добавляет карточки, прежние остаются на месте. «Повторить» запускает эффект заново. | Choose 3, 12 or 40 cards: the whole group appears in the same time. “Show more” adds cards while the earlier ones stay in place. “Replay” runs the effect again. | Chọn 3, 12 hoặc 40 thẻ: cả nhóm hiện trong cùng một khoảng thời gian. “Hiện thêm” thêm thẻ mới, các thẻ cũ giữ nguyên vị trí. “Phát lại” chạy lại hiệu ứng. |
+| demoHelp (сверено с демо 27.11) | Выберите 3, 12 или 40 карточек: даже у 40 карточек последняя начинает появляться не позже чем через 0,4 секунды. «Показать ещё» добавляет карточки, прежние остаются на месте. «Повторить» запускает эффект заново. | Choose 3, 12 or 40 cards: even with 40, the last card starts within 0.4 seconds. “Show more” adds cards while the earlier ones stay in place. “Replay” runs the effect again. | Chọn 3, 12 hoặc 40 thẻ: kể cả với 40 thẻ, thẻ cuối bắt đầu hiện trong vòng 0,4 giây. “Hiện thêm” thêm thẻ mới, các thẻ cũ giữ nguyên vị trí. “Phát lại” chạy lại hiệu ứng. |
 | accentLabel | Цвет примера | Example color | Màu ví dụ |
 | accentHelp | Для этого эффекта цвет не настраивается. | This effect has no color setting. | Hiệu ứng này không có thiết lập màu. |
-| useBody | Для списка или сетки, которые должны появляться плавно: возможности, статьи, проекты. Количество не важно: время появления группы остаётся тем же. Тексты и ссылки остаются вашими. | For a list or grid that should appear smoothly, such as features, articles or projects. The number of items does not matter: the group takes the same time. Your text and links stay as they are. | Cho danh sách hoặc lưới cần hiện mượt, chẳng hạn tính năng, bài viết hay dự án. Số lượng không quan trọng: cả nhóm mất cùng một thời gian. Văn bản và liên kết vẫn là của bạn. |
+| useBody | Для списка или сетки, которые должны появляться плавно: возможности, статьи, проекты. Длинный список не растягивается: последняя карточка начинает появляться не позже чем через 0,4 секунды. Тексты и ссылки остаются вашими. | For a list or grid that should appear smoothly, such as features, articles or projects. A long list does not drag on: the last card starts within 0.4 seconds. Your text and links stay as they are. | Cho danh sách hoặc lưới cần hiện mượt, chẳng hạn tính năng, bài viết hay dự án. Danh sách dài không bị kéo dài: thẻ cuối bắt đầu hiện trong vòng 0,4 giây. Văn bản và liên kết vẫn là của bạn. |
 | modeHelp | Запрос попросит ИИ сохранить этот эффект или подстроить его под ваш сайт. В обоих случаях содержимое должно быть видно без анимации и при системном уменьшении движения, а порядок карточек не меняется. | The request asks AI to keep this effect or match your site. In either case, content must stay visible without animation and with reduced motion enabled, and the card order must not change. | Yêu cầu đề nghị AI giữ hiệu ứng này hoặc điều chỉnh theo website. Trong cả hai trường hợp, nội dung phải hiển thị được khi không có hoạt ảnh hoặc hệ thống bật giảm chuyển động, và thứ tự thẻ không đổi. |
 | contextPlaceholder | На чём создан ваш сайт, какой список или сетку нужно оживить и сколько в ней элементов… | How your site is built, which list or grid should animate and how many items it has… | Website dùng công nghệ nào, danh sách hoặc lưới nào cần hoạt ảnh và có bao nhiêu phần tử… |
 | instructionsHelp | Как добавить эффект в существующий React-проект и применить его к своему списку или сетке. Выбранные настройки уже включены в файлы. | How to add the effect to an existing React project and apply it to your list or grid. The files already include your selected settings. | Cách thêm hiệu ứng vào dự án React hiện có và áp dụng cho danh sách hoặc lưới của bạn. Các tệp đã có thiết lập bạn chọn. |
@@ -53,7 +53,7 @@
 | --- | --- | --- | --- |
 | Заголовок окна | Изменения продукта | Product changes | Thay đổi của sản phẩm |
 | Метка | Пример данных | Sample data | Dữ liệu mẫu |
-| Подпись переключателя (**проверить**) | Сколько карточек | How many cards | Số thẻ |
+| Подпись переключателя (сверено с демо 27.11) | Сколько карточек | How many cards | Số thẻ |
 | Варианты | 3 · 12 · 40 | 3 · 12 · 40 | 3 · 12 · 40 |
 | Кнопка добавления | Показать ещё | Show more | Hiện thêm |
 | Кнопка повтора | Повторить | Replay | Phát lại |

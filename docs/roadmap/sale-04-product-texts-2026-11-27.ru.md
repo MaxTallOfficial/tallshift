@@ -104,7 +104,7 @@
 | Область статуса (одна фраза при смене) | Показатели обновлены: {группа} | Figures updated: {group} | Số liệu đã cập nhật: {nhóm} |
 | Показатель 1 | Собрано изменений, шт. | Changes collected, items | Thay đổi đã thu thập, mục |
 | Показатель 2 | Среднее время от изменения до выпуска, дней | Average time from change to release, days | Thời gian trung bình từ thay đổi đến phát hành, ngày |
-| Показатель 3 | Изменение числа обращений об ошибках, % | Change in bug reports, % | Thay đổi số báo lỗi, % |
+| Показатель 3 | Изменение числа обращений об ошибках (знак % ставит сама страница: «−12,5 %» / “−12.5%” / “−12,5%”) | Change in bug reports | Thay đổi số báo lỗi |
 | Показатель 4 (без единицы) | Опубликовано заметок | Notes published | Ghi chú đã đăng |
 | Пояснение к показателю 3 | По сравнению с прошлым периодом. | Compared with the previous period. | So với kỳ trước. |
 

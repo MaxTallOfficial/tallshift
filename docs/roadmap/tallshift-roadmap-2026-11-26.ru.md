@@ -212,14 +212,14 @@
 
 | ID | Задача | Владелец | Полоса | Размер | MT | Статус |
 | --- | --- | --- | --- | --- | --- | --- |
-| REL-01 | Одно обновление сайта из готовых веток | release-maintainer, qa-engineer, user-critic | C | M | да | идёт у основной сессии; демо и финал Free ждут вопросов 8 и 9 |
-| BETA-19 | Подпись кнопки A001 | frontend-engineer | A | S | нет | сделано в ветке, выйдет с REL-01 |
-| BETA-17 | Уязвимости Next.js 16.4.2 | platform-engineer, release-maintainer | A | M | да | сделано в ветке, выйдет с REL-01 |
+| REL-01 | Одно обновление сайта из готовых веток | release-maintainer, qa-engineer, user-critic | C | M | да | выпущено на production 27–28.11 (`origin/main` `55f7c3a`) |
+| BETA-19 | Подпись кнопки A001 | frontend-engineer | A | S | нет | выпущено 27–28.11 с REL-01 |
+| BETA-17 | Уязвимости Next.js 16.4.2 | platform-engineer, release-maintainer | A | M | да | выпущено 27–28.11 с REL-01 (Next 16.4.5) |
 | W1 | Живые демо и сквозная регистрация | qa-engineer, platform-engineer | A | M | да | демо проверены; регистрация отложена решением MT |
-| W3 | Финал S001/S002/A003/A006 | frontend-engineer | A | M | да | закрыто в ветке, выйдет с REL-01; фильтр — вопрос 9 |
+| W3 | Финал S001/S002/A003/A006 | frontend-engineer | A | M | да | выпущено 27–28.11 с REL-01 |
 | W2 | Серверная коммерция | platform-engineer | C | L | да | пауза по S9; ждёт первых платных примеров ; правка миграций разрешена |
-| BETA-09 | Страница о данных и условия использования сайта | ux-copywriter, platform-engineer | C | S | да | страница о данных сделана в privacy-delete, в сборке выпуска; имя — вопрос 14 |
-| BETA-13 | Удаление аккаунта | platform-engineer, frontend-engineer | B | M | да | сделано в privacy-delete (`bbae62e`, `52be5d7`), в сборке выпуска |
+| BETA-09 | Страница о данных и условия использования сайта | ux-copywriter, platform-engineer | C | S | да | выпущено 27–28.11: страница о данных на production; имя — вопрос 14 |
+| BETA-13 | Удаление аккаунта | platform-engineer, frontend-engineer | B | M | да | выпущено 27–28.11: удаление аккаунта на production |
 | BETA-25 | Витрина: только готовое; снять расчёт покупки до продаж | product-designer, frontend-engineer, ux-copywriter | B | M | нет | можно начинать |
 | BETA-20 | Путь за обе аудитории: инструкция, имена, превью | ux-copywriter, frontend-engineer, product-designer | B | M | нет | можно начинать |
 | BETA-14 | Закрыть тестовый сайт от поисковиков | platform-engineer | A | S | нет | можно начинать |
@@ -238,10 +238,10 @@
 | BETA-05 | Проверка безопасности перед бетой | platform-engineer, qa-engineer | A | M | нет | после REL-01 |
 | BETA-07 | Полный проход по сайту и реальные устройства | qa-engineer, user-critic, тестеры | A | M | нет | перед BETA-10 |
 | BETA-10 | Решение об открытии беты | product-lead | C | S | да | ждёт G1.1–G1.14 |
-| SALE-04 | Описания платных примеров Product и UI Motion | product-designer, product-lead | B | M | да | можно начинать |
+| SALE-04 | Описания платных примеров Product и UI Motion | product-designer, product-lead | B | M | да | готово: описания Product и UI Motion проверены копирайтером, направление принято MT |
 | SALE-16 | Приватный репозиторий для платного кода | release-maintainer, platform-engineer | C | S | да | репозиторий `MaxTallOfficial/tallshift-paid` создан 27.11 (приватный); осталось проверить путь «ZIP → R2» на первом примере |
-| SALE-05 | Первые три платных: E002 → C004 → C003 | frontend-engineer | B | L | да | ждёт SALE-04 |
-| SALE-06 | Секции Product: S006 → S004 → S005 | frontend-engineer | B | L | да | ждёт SALE-05 |
+| SALE-05 | Первые три платных: E002 → C004 → C003 | frontend-engineer | B | L | да | готово: E002, C004, C003 приняты циклом «критик + копирайтер», в `main` `tallshift-paid` (28.11) |
+| SALE-06 | Секции Product: S006 → S004 → S005 | frontend-engineer | B | L | да | готово: S006, S004, S005 приняты циклом «критик + копирайтер», в `main` `tallshift-paid` (28.11) |
 | SALE-20 | Анимации UI Motion: E003, E004, A002, A004, A005, A007, A008 | frontend-engineer | B | L | да | готово: 7 анимаций приняты циклом «критик + копирайтер», Hallmark 0 открытых, слиты в `main` `tallshift-paid` (29.11); публикация на сайте — SALE-07 и окно демо |
 | SALE-02 | Юрист и бухгалтер: продавец, налоги, законность, вывод в донги | MT + специалист | C | L | да | ждёт вопрос 6 |
 | SALE-03 | Условия: лицензия, подписка, возвраты, данные, поддержка | product-lead, ux-copywriter + специалист | C | M | да | ждёт SALE-02, вопросы 3 и 14 |
@@ -250,7 +250,7 @@
 | SALE-21 | Цены в USDT и подписи GRAM | platform-engineer, frontend-engineer, ux-copywriter | C | M | да | пауза по S9; правка миграций разрешена 27.11 |
 | SALE-17 | Вход и почта на staging | platform-engineer | C | M | да | пауза по S9 |
 | SALE-08 | Миграции и маршруты заказа на staging | platform-engineer | C | M | да | пауза по S9 |
-| SALE-07 | Платные файлы в приватном хранилище и выдача | platform-engineer | C | M | да | ждёт SALE-06, SALE-20, вопрос 13 |
+| SALE-07 | Платные файлы в приватном хранилище и выдача | platform-engineer | C | M | да | в работе 29.11 вариант «видно, но не продаётся»: 13 платных примеров в каталоге с демо и пометкой «в подписке, скоро», без оплаты и скачивания; выдача из R2 — после G1.11 |
 | SALE-09 | Экран оплаты: USDT, GRAM, Keeper | product-designer, frontend-engineer, ux-copywriter | C | L | да | пауза по S9; ждёт SALE-23 |
 | SALE-11 | Возвраты и ручной разбор платежей | platform-engineer, product-lead | C | M | да | правила — вопрос в W2 |
 | SALE-18 | Налог и ревизия условий в сервере | platform-engineer | C | S | да | ждёт SALE-02, SALE-03 |

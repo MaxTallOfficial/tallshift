@@ -253,7 +253,7 @@
 | Пояснение к метке | Макет, а не снимок настоящего продукта. | A mock-up, not a screenshot of a real product. | Bản mô phỏng, không phải ảnh chụp sản phẩm thật. |
 | Автопоказ | Автопоказ (переключатель) · Пауза · Продолжить | Auto-play (switch) · Pause · Resume | Tự phát (công tắc) · Tạm dừng · Tiếp tục |
 | Подпись схемы 1 | Изменения из разных мест попадают в один список. | Changes from different places land in one list. | Thay đổi từ nhiều nơi được gom vào một danh sách. |
-| Текст схемы 1 | Колонка «Все изменения»: Исправлен вход по ссылке · Экспорт в файл · Быстрее загрузка страницы | Column “All changes”: Fixed sign-in by link · Export to a file · Faster page load | Cột “Mọi thay đổi”: Sửa lỗi đăng nhập bằng liên kết · Xuất ra tệp · Trang tải nhanh hơn |
+| Текст схемы 1 | Колонка «Все изменения»: Исправлен вход по ссылке · Экспорт в файл · Страницы загружаются быстрее | Column “All changes”: Fixed sign-in by link · Export to a file · Faster page load | Cột “Mọi thay đổi”: Sửa lỗi đăng nhập bằng liên kết · Xuất ra tệp · Trang tải nhanh hơn |
 | Подпись схемы 2 | Выберите, что войдёт в заметку, и отметьте важное. | Pick what goes into the note and mark what matters most. | Chọn mục đưa vào ghi chú và đánh dấu mục quan trọng. |
 | Текст схемы 2 | Те же строки с флажками; метки: Важно · Новое · Исправление | The same rows with checkboxes; tags: Important · New · Fix | Các dòng đó kèm ô chọn; nhãn: Quan trọng · Mới · Sửa lỗi |
 | Подпись схемы 3 | Сервис подсвечивает пункты, в которых не хватает описания. | The service highlights items that lack a description. | Dịch vụ đánh dấu các mục còn thiếu mô tả. |
@@ -277,7 +277,7 @@
 | Поле | RU | EN | VI |
 | --- | --- | --- | --- |
 | lead | Секция из нескольких шагов и одной картинки, которая собирается по мере выбора шага. Выбирайте шаги, настройте цвет и анимацию и скачайте код. | A section of several steps and one picture that builds up as you pick a step. Select the steps, customize the color and animation, then download the source. | Mục gồm vài bước và một hình minh họa được dựng dần theo bước đang chọn. Hãy chọn các bước, tùy chỉnh màu và hoạt ảnh rồi tải mã nguồn. |
-| demoHelp (проверено на демо 28.11.2026) | Нажмите шаг слева: к картинке справа добавится его часть. С клавиатуры переходите по шагам клавишей Tab. На телефоне шаги идут один под другим, а часть картинки стоит под каждым шагом. | Press a step on the left and its part is added to the picture on the right. With a keyboard, press Tab to move between steps. On a phone the steps run one under another, with each step’s part of the picture beneath it. | Nhấn một bước ở bên trái, phần của bước đó sẽ được thêm vào hình bên phải. Với bàn phím, nhấn Tab để di chuyển giữa các bước. Trên điện thoại, các bước xếp dọc, phần hình của mỗi bước nằm ngay dưới nó. |
+| demoHelp (сверено с демо 28.11) | Нажмите шаг слева: к картинке справа добавится его часть. С клавиатуры переходите к шагам клавишей Tab, а выбирайте шаг клавишей Enter или пробелом. На телефоне шаги идут один под другим, а часть картинки стоит под каждым шагом. | Press a step on the left and its part is added to the picture on the right. With a keyboard, press Tab to reach a step and Enter or Space to select it. On a phone the steps run one under another, with each step’s part of the picture beneath it. | Nhấn một bước ở bên trái, phần của bước đó sẽ được thêm vào hình bên phải. Với bàn phím, nhấn Tab để đến một bước, rồi nhấn Enter hoặc phím cách để chọn. Trên điện thoại, các bước xếp dọc, phần hình của mỗi bước nằm ngay dưới nó. |
 | accentLabel | Цвет акцента | Accent color | Màu nhấn |
 | accentHelp | Меняет цвет выбранного шага и слоёв картинки. | Changes the color of the selected step and the picture layers. | Đổi màu bước đang chọn và các lớp của hình. |
 | useBody | Чтобы показать, как возможности продукта складываются в результат: от первого шага к готовому итогу. Шаги, тексты и части картинки заменяете своими. | To show how a product’s features add up to a result, from the first step to the finished outcome. You replace the steps, texts and picture parts with your own. | Để cho thấy các tính năng của sản phẩm cộng lại thành kết quả, từ bước đầu đến thành quả hoàn chỉnh. Bạn thay các bước, văn bản và phần hình bằng nội dung của mình. |
@@ -292,22 +292,22 @@
 
 | Элемент | RU | EN | VI |
 | --- | --- | --- | --- |
-| Заголовок (h2) | Как заметка складывается из изменений | How a note builds up from changes | Ghi chú được dựng từ các thay đổi như thế nào |
+| Заголовок (h2) | Как заметка о версии складывается из изменений | How a release note builds up from changes | Ghi chú phát hành được dựng từ các thay đổi như thế nào |
 | Название списка шагов (доступное имя) | Шаги | Steps | Các bước |
 | Номер шага | Шаг {n} из {всего} | Step {n} of {total} | Bước {n} trên {tổng} |
 | Метка картинки | Иллюстрация | Illustration | Minh họa |
 | Шаг 1: название | Соберите изменения | Collect changes | Thu thập thay đổi |
 | Шаг 1: текст | Все правки продукта попадают в один список: ничего не теряется между выпусками. | Every product change lands in one list, so nothing gets lost between releases. | Mọi chỉnh sửa của sản phẩm được gom vào một danh sách, không gì bị thất lạc giữa các bản phát hành. |
-| Шаг 1: часть картинки | Основа: список из трёх изменений | Base: a list of three changes | Nền: danh sách ba thay đổi |
+| Шаг 1: часть картинки | Что видно: список из трёх изменений | What you see: a list of three changes | Hiện có: danh sách ba thay đổi |
 | Шаг 2: название | Выберите главное | Pick what matters | Chọn mục chính |
 | Шаг 2: текст | Отметьте изменения, которые войдут в заметку, и добавьте метки «Важно» или «Новое». | Mark the changes that go into the note and add “Important” or “New” tags. | Đánh dấu các thay đổi sẽ đưa vào ghi chú và thêm nhãn “Quan trọng” hoặc “Mới”. |
-| Шаг 2: часть картинки | Слой: флажки и метки на строках | Layer: checkboxes and tags on the rows | Lớp: ô chọn và nhãn trên các dòng |
+| Шаг 2: часть картинки | Что добавилось: флажки и метки на строках | What was added: checkboxes and tags on the rows | Vừa thêm: ô chọn và nhãn trên các dòng |
 | Шаг 3: название | Проверьте текст | Check the text | Kiểm tra nội dung |
 | Шаг 3: текст | Сервис покажет пункты без описания, чтобы вы дописали их до публикации. | The service shows items without a description so you can finish them before publishing. | Dịch vụ chỉ ra các mục chưa có mô tả để bạn bổ sung trước khi đăng. |
-| Шаг 3: часть картинки | Слой: отметка «Нужно описание» у одной строки | Layer: a “Needs a description” mark on one row | Lớp: nhãn “Cần mô tả” ở một dòng |
+| Шаг 3: часть картинки | Что добавилось: отметка «Нужно описание» у одной строки | What was added: a “Needs a description” mark on one row | Vừa thêm: nhãn “Cần mô tả” ở một dòng |
 | Шаг 4: название | Опубликуйте заметку | Publish the note | Đăng ghi chú |
 | Шаг 4: текст | Заметка получает свою страницу и ссылку, которой можно поделиться. | The note gets its own page and a link you can share. | Ghi chú có trang riêng và liên kết để chia sẻ. |
-| Шаг 4: часть картинки | Готовый результат: страница «Версия 2.4» со ссылкой | Final result: a “Version 2.4” page with a link | Kết quả hoàn chỉnh: trang “Phiên bản 2.4” kèm liên kết |
+| Шаг 4: часть картинки | Что получилось: страница «Версия 2.4» со ссылкой | What you get: a “Version 2.4” page with a link | Kết quả: trang “Phiên bản 2.4” kèm liên kết |
 
 ---
 

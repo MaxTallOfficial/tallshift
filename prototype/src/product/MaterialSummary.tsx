@@ -17,10 +17,10 @@ export function MaterialSummary({material,locale}: {material: Material; locale: 
     <a className="tp-back" href={`/${locale}/library`}><SystemIcon name="arrow-left" size={16} />{t.back}</a>
     <header className="tp-material-heading">
       <div><h1 lang={locale}>{displayName}</h1><p>{material.description[locale]}</p>
-      <div className="tp-material-metadata"><span>{material.id}</span><span lang="en">{material.name}</span><span>{t[material.type]}</span><SystemBadge tone={material.available ? 'success' : 'neutral'}>{material.available ? t.available : t.planned}</SystemBadge></div></div>
+      <div className="tp-material-metadata"><span>{material.id}</span><span lang="en">{material.name}</span><span>{t[material.type]}</span><SystemBadge tone={material.available ? 'success' : material.subscriptionPreview ? 'warning' : 'neutral'}>{material.available ? t.available : material.subscriptionPreview ? t.subscriptionBadge : t.planned}</SystemBadge></div></div>
       <div className="tp-material-heading-actions"><SystemBadge>{material.access === 'free' ? t.free : t.paid}</SystemBadge></div>
     </header>
-    {!material.available && <p className="tp-panel-explanation">{t.plannedBody}</p>}
+    {!material.available && <p className="tp-panel-explanation">{material.subscriptionPreview ? t.subscriptionBody : t.plannedBody}</p>}
     <p className="tp-loading" role="status">{t.loading}</p>
   </div>;
 }

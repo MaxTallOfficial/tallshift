@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { PaidDemoFrame } from './PaidDemoFrame';
 import { SystemBadge } from '../foundations/SystemBadge';
 import { SystemButton } from '../foundations/SystemButton';
 import { SystemCheckbox } from '../foundations/SystemCheckbox';
@@ -163,7 +164,7 @@ export function MaterialPage({ material, locale, search, catalogSearch, onSearch
     <a className="tp-back" href={`/${locale}/library${catalogSearch}`}><SystemIcon name="arrow-left" size={16} />{t.back}</a>
     <header className="tp-material-heading">
       <div><h1 lang={locale}>{displayName}</h1><p>{ready ? t.lead : material.description[locale]}</p>
-      <div className="tp-material-metadata"><span>{material.id}</span><span lang="en">{material.name}</span><span>{t[material.type]}</span><SystemBadge tone={ready ? 'success' : 'neutral'}>{ready ? t.available : t.planned}</SystemBadge></div></div>
+      <div className="tp-material-metadata"><span>{material.id}</span><span lang="en">{material.name}</span><span>{t[material.type]}</span><SystemBadge tone={ready ? 'success' : material.subscriptionPreview ? 'warning' : 'neutral'}>{ready ? t.available : material.subscriptionPreview ? t.subscriptionBadge : t.planned}</SystemBadge></div></div>
       <div className="tp-material-heading-actions"><SystemBadge>{material.access === 'free' ? t.free : t.paid}</SystemBadge><SystemIconButton icon="bookmark" label={saved ? t.unsave : t.save} aria-pressed={saved} onClick={onToggleFavorite} /></div>
     </header>
     {ready ? <>
@@ -204,6 +205,9 @@ export function MaterialPage({ material, locale, search, catalogSearch, onSearch
       <SystemSheet open={guideOpen} onOpenChange={setGuideOpen} title={t.instructions} description={t.instructionsHelp} closeLabel={t.close} returnFocusRef={guideTrigger}><div className="tp-guide"><IntegrationGuide source={guide} /></div></SystemSheet>
       <SystemSheet open={licenseOpen} onOpenChange={setLicenseOpen} title={t.licenseTitle} description={t.permission} closeLabel={t.close} returnFocusRef={licenseTrigger}><pre className="tp-license-text">{license}</pre></SystemSheet>
       <SystemToastRegion label={t.notifications} dismissLabel={t.close} items={notice ? [{ id: 'material', title: notice, tone: 'success' }] : []} announcement={notice} announcementKey={noticeKey} onDismiss={() => setNotice('')} />
-    </> : <section className="tp-planned"><div className="tp-planned-preview"><MaterialPreview kind={material.preview} locale={locale} /><span>{catalogCopy[locale].illustration}</span></div><div><h2>{t.plannedTitle}</h2><p>{t.plannedBody}</p><a className="tp-action-link" href={`/${locale}/library/state-relay`}>{t.plannedAction}<SystemIcon name="arrow-right" /></a></div></section>}
+    </> : material.subscriptionPreview ? <section className="tp-subscription" aria-labelledby="material-subscription">
+      <PaidDemoFrame itemId={material.id} locale={locale} label={displayName} offline={t.subscriptionDemoOffline} />
+      <div className="tp-subscription-copy"><h2 id="material-subscription">{t.subscriptionTitle}</h2><p>{t.subscriptionBody}</p><a className="tp-action-link" href={`/${locale}/library?availability=ready`}>{t.subscriptionAction}<SystemIcon name="arrow-right" /></a></div>
+    </section> : <section className="tp-planned"><div className="tp-planned-preview"><MaterialPreview kind={material.preview} locale={locale} /><span>{catalogCopy[locale].illustration}</span></div><div><h2>{t.plannedTitle}</h2><p>{t.plannedBody}</p><a className="tp-action-link" href={`/${locale}/library/state-relay`}>{t.plannedAction}<SystemIcon name="arrow-right" /></a></div></section>}
   </div>;
 }

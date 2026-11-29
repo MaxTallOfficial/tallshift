@@ -32,7 +32,11 @@ test('catalog URL roundtrip preserves combined criteria and removes default nois
 test('combined filters handle ready, planned, free and empty saved states without granting access', () => {
   assert.equal(filterCatalog(catalogDefaults, [], 'en')[0].id, 'A001');
   assert.deepEqual(filterCatalog({ ...catalogDefaults, availability: 'ready' }, [], 'ru').map(material => material.id), ['A001', 'C001', 'C002', 'E001', 'S003', 'S001', 'S002', 'A003', 'A006']);
-  assert.equal(filterCatalog({ ...catalogDefaults, availability: 'planned' }, [], 'vi').length, 23);
+  assert.equal(filterCatalog({ ...catalogDefaults, availability: 'planned' }, [], 'vi').length, 10);
+  const soon = filterCatalog({ ...catalogDefaults, availability: 'subscription' }, [], 'en');
+  assert.deepEqual(soon.map(material => material.id), ['E002', 'C004', 'C003', 'S006', 'S004', 'S005', 'E003', 'E004', 'A002', 'A004', 'A005', 'A007', 'A008']);
+  assert.ok(soon.every(material => material.access === 'pro' && !material.available), 'subscription previews stay paid and not downloadable');
+  assert.deepEqual(filterCatalog(catalogDefaults, [], 'en').slice(9, 22).map(material => material.id), soon.map(material => material.id), 'previews sort after ready and before planned');
   assert.equal(filterCatalog({ ...catalogDefaults, availability: 'ready', access: 'pro' }, [], 'en').length, 0);
   assert.equal(filterCatalog({ ...catalogDefaults, saved: true }, [], 'en').length, 0);
   assert.deepEqual(filterCatalog({ ...catalogDefaults, saved: true }, ['A001', 'unknown'], 'en').map(material => material.id), ['A001']);

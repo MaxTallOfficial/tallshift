@@ -1,4 +1,4 @@
-import { availableExampleIds } from './available-examples.ts';
+import { availableExampleIds, subscriptionPreviewIds } from './available-examples.ts';
 import canonical from '../data/catalog.json' with { type: 'json' };
 import type { DiscoveryPreview } from '../foundations/discovery-data';
 
@@ -16,6 +16,8 @@ export interface Material {
   pack: string;
   packs: readonly string[];
   available: boolean;
+  /** Paid example with a public demo only; code arrives with the subscription, not on sale yet. */
+  subscriptionPreview: boolean;
   preview: DiscoveryPreview;
   /** Internal search terms retained when public descriptions are edited. */
   searchAliases?: readonly string[];
@@ -150,7 +152,7 @@ export const materials: readonly Material[] = canonical.items.map(item => {
     searchAliases: [item.title.ru, item.purpose_ru, ...(item.id==='A001'?['Кнопка с откликом','Button with feedback','Nút phản hồi','Phản hồi trạng thái']:[]), ...(item.id==='C002'?['Контентные вкладки']:[])],
     type: item.type as MaterialType, access: item.access as Material['access'], pack: item.pack,
     packs: item.granted_by_product_ids.filter(id => id !== 'BUNDLE-LAUNCH'),
-    available: availableExampleIds.includes(item.id), preview: previewFor(item.id, item.type, item.pack),
+    available: availableExampleIds.includes(item.id), subscriptionPreview: item.access === 'pro' && subscriptionPreviewIds.includes(item.id), preview: previewFor(item.id, item.type, item.pack),
   };
 });
 

@@ -1,4 +1,4 @@
-import { availableExampleIds } from './available-examples.ts';
+import { availableExampleIds, subscriptionPreviewIds } from './available-examples.ts';
 import { materials, catalogPacks, type Locale, type Material, type MaterialType } from './catalog-data.ts';
 import {materialDisplayName} from './material-presentation.ts';
 
@@ -7,7 +7,7 @@ export interface CatalogFilters {
   type: 'all' | MaterialType;
   pack: string;
   access: 'all' | 'free' | 'pro';
-  availability: 'all' | 'ready' | 'planned';
+  availability: 'all' | 'ready' | 'subscription' | 'planned';
   saved: boolean;
   sort: 'featured' | 'name';
 }
@@ -24,7 +24,7 @@ export function readCatalogFilters(search: string): CatalogFilters {
     type: type === 'section' || type === 'component' || type === 'effect' || type === 'animation' ? type : 'all',
     pack: catalogPacks.some(entry => entry.id === pack) ? pack! : 'all',
     access: access === 'free' || access === 'pro' ? access : 'all',
-    availability: availability === 'ready' || availability === 'planned' ? availability : 'all',
+    availability: availability === 'ready' || availability === 'subscription' || availability === 'planned' ? availability : 'all',
     saved: query.get('saved') === '1', sort: query.get('sort') === 'name' ? 'name' : 'featured',
   };
 }
@@ -48,12 +48,22 @@ export function filterCatalog(filters: CatalogFilters, favorites: readonly strin
     if (filters.type === 'animation' ? material.type !== 'animation' && material.type !== 'effect' : filters.type !== 'all' && material.type !== filters.type) return false;
     if (filters.pack !== 'all' && !material.packs.includes(filters.pack)) return false;
     if (filters.access !== 'all' && material.access !== filters.access) return false;
-    if (filters.availability === 'ready' && !material.available || filters.availability === 'planned' && material.available) return false;
+    if (filters.availability !== 'all' && filters.availability !== materialStage(material)) return false;
     if (filters.saved && !favorites.includes(material.id)) return false;
     const displayNames=(['en','ru','vi'] as const).map(language=>materialDisplayName(material,language));
     const text = catalogSearchText([material.id, material.slug, material.name, ...displayNames, ...Object.values(material.title), ...Object.values(material.description), ...(material.searchAliases ?? [])].join(' '));
     return words.every(word => text.includes(word));
   });
   if (filters.sort === 'name') return matches.sort((left, right) => left.title[locale].localeCompare(right.title[locale], locale));
-  return matches.sort((left, right) => Number(right.available) - Number(left.available) || (left.available ? availableExampleIds.indexOf(left.id) - availableExampleIds.indexOf(right.id) : 0));
+  return matches.sort((left, right) => stageRank[materialStage(left)] - stageRank[materialStage(right)] || orderWithinStage(left) - orderWithinStage(right));
+}
+
+export type MaterialStage = 'ready' | 'subscription' | 'planned';
+export function materialStage(material: Pick<Material, 'available' | 'subscriptionPreview'>): MaterialStage {
+  return material.available ? 'ready' : material.subscriptionPreview ? 'subscription' : 'planned';
+}
+const stageRank: Record<MaterialStage, number> = { ready: 0, subscription: 1, planned: 2 };
+function orderWithinStage(material: Material) {
+  const stage = materialStage(material);
+  return stage === 'ready' ? availableExampleIds.indexOf(material.id) : stage === 'subscription' ? subscriptionPreviewIds.indexOf(material.id) : 0;
 }

@@ -25,6 +25,7 @@
   },
   "vars": {
     "APP_ENV": "preview",
+    "SEARCH_INDEXING": "off",
     "APP_URL": "https://preview.tallshift.com",
     "AUTH_ENABLED": "false",
     "COMMERCE_ENABLED": "false",

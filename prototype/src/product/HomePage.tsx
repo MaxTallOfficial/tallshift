@@ -10,6 +10,7 @@ import {IntegrationGuide} from '../foundations/IntegrationGuide';
 import {ProductMaterialCard} from './ProductMaterialCard';
 import {ProductLink} from './ProductLink';
 import {materials,type Locale} from './catalog-data';
+import {readyNow} from './catalog-model';
 import {pageCopy} from './page-copy';
 import './pages.css';
 import {usePlatform} from '../platform/platform-context';
@@ -24,8 +25,8 @@ export function HomePage({locale,favorites,onToggleFavorite}:{locale:Locale;favo
  const source=files.find(file=>file.path==='SelectedExample.tsx');
  const guide=files.find(file=>file.path===`INSTALL.${locale}.md`)?.content??'';
  const prompt=useMemo(()=>studyPrompt(configuration),[configuration]);
- const featured=['S004','C001','A003'].map(id=>materials.find(item=>item.id===id)!);
- const ready=materials.filter(item=>item.available).length;
+ const featured=['S001','C001','A003'].map(id=>materials.find(item=>item.id===id)!).filter(readyNow);
+ const ready=materials.filter(readyNow).length;
  return <div className="hp-page product-page">
   <section className="hp-hero" aria-labelledby="home-title">
    <div className="hp-hero-copy"><h1 id="home-title">{t.title}</h1><p className="hp-lead">{t.lead}</p><div className="hp-actions"><ProductLink href={base} primary>{t.browse}</ProductLink><a className="hp-text-link" href={relay}>{t.try}</a></div><p className="hp-free">{t.free}</p></div>
@@ -38,7 +39,7 @@ export function HomePage({locale,favorites,onToggleFavorite}:{locale:Locale;favo
     {value:'guide',label:t.guide,content:<div className="hp-guide" tabIndex={0} role="region" aria-label={t.guide}><IntegrationGuide source={guide}/></div>},
    ]}/>
   </section>
-  <section className="hp-collection" aria-labelledby="home-collection"><div className="hp-section-heading"><h2 id="home-collection">{t.collection}</h2><p>{t.collectionBody}</p><p className="hp-count">{t.readyLabel}: {ready} / {t.plannedLabel}: {materials.length-ready}</p></div><ul className="pc-material-grid">{featured.map(material=><li key={material.id}><ProductMaterialCard material={material} locale={locale} saved={favorites.includes(material.id)} onToggleFavorite={onToggleFavorite} headingLevel={3}/></li>)}</ul></section>
+  <section className="hp-collection" aria-labelledby="home-collection"><div className="hp-section-heading"><h2 id="home-collection">{t.collection}</h2><p>{t.collectionBody}</p><p className="hp-count">{t.readyLabel}: {ready}. {t.soonNote.replace('{n}',String(materials.length-ready))}</p></div><ul className="pc-material-grid">{featured.map(material=><li key={material.id}><ProductMaterialCard material={material} locale={locale} saved={favorites.includes(material.id)} onToggleFavorite={onToggleFavorite} headingLevel={3}/></li>)}</ul></section>
   <section className="hp-flow" aria-labelledby="home-flow"><h2 id="home-flow">{t.flow}</h2><ol>{t.steps.map(([title,body],index)=><li key={title}><span className="hp-step-number" aria-hidden="true">0{index+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol></section>
   <section className="hp-closing" aria-labelledby="home-start"><div><h2 id="home-start">{t.closing}</h2><p>{t.closingBody}</p></div><ProductLink href={relay} primary>{t.try}</ProductLink></section>
  </div>;

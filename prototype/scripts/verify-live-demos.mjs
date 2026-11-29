@@ -60,7 +60,9 @@ const fingerprint = `(() => { const root = document.getElementById('root'); retu
   text: root.innerText,
   attrs: [...root.querySelectorAll('[aria-pressed],[aria-selected],[aria-expanded],[aria-checked],[data-state],[hidden],[data-reflow-key]')].map(e => [e.getAttribute('aria-pressed'), e.getAttribute('aria-selected'), e.getAttribute('aria-expanded'), e.getAttribute('aria-checked'), e.getAttribute('data-state'), e.hidden, e.getAttribute('data-reflow-key')]),
   scroll: [...root.querySelectorAll('*')].filter(e => e.scrollTop > 0).map(e => Math.round(e.scrollTop)),
-  hash: location.hash.replace(/channel=[^&]*/, '') }); })()`;
+  hash: location.hash.replace(/channel=[^&]*/, ''),
+  // Focus moved to content (e.g. S001 links focus a section instead of changing the URL); focus on the clicked control is ignored.
+  focus: (e => e && !e.matches('html, body, button, a, input, select, textarea, summary, [role=tab]') ? (e.id || e.tagName) : '')(document.activeElement) }); })()`;
 
 /** Words of controls and headings inside the demo that break across lines (e.g. a label squeezed into an icon column). */
 const wordSplits = `(() => { const found = [];

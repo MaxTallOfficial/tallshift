@@ -9,7 +9,6 @@ import { materials } from './catalog-data';
 import { localizedProductHref, productRoute, type ProductLocale } from './routes';
 import { productCopy } from './product-copy';
 import { pageCopy } from './page-copy';
-import { checkoutCopy } from './checkout-copy';
 import {ProductHeader} from './ProductHeader';
 import {materialDisplayName} from './material-presentation';
 import '../foundations/system-focus.css';
@@ -29,7 +28,6 @@ const MaterialPage = lazy(() => import('./MaterialPage').then(module => ({ defau
 const HomePage = lazy(() => import('./HomePage').then(module => ({ default: module.HomePage })));
 const PricingPage = lazy(() => import('./PricingPage').then(module => ({ default: module.PricingPage })));
 const AccountPage = lazy(() => import('./AccountPage').then(module => ({ default: module.AccountPage })));
-const CheckoutPage = lazy(() => import('./CheckoutPage').then(module => ({ default: module.CheckoutPage })));
 const savedKey = 'tallshift:saved:v1';
 function readSaved() {
   try {
@@ -73,7 +71,7 @@ export default function ProductApp({initialUrl}: {initialUrl?: string} = {}) {
   }, []);
   useEffect(() => {
     document.documentElement.lang = route.locale;
-    document.title = `${route.notFound || (route.slug && !material) ? '404' : route.page === 'checkout' ? checkoutCopy[route.locale].title : route.page === 'auth' ? authCopy[route.locale].views[route.authView??'login'].title : route.page === 'docs' ? docsUiCopy[route.locale].title : route.page === 'privacy' ? privacyCopy[route.locale].title : route.page ? pages[route.page] : material ? materialDisplayName(material,route.locale) : t.materials} — Tallshift`;
+    document.title = `${route.notFound || (route.slug && !material) ? '404' : route.page === 'auth' ? authCopy[route.locale].views[route.authView??'login'].title : route.page === 'docs' ? docsUiCopy[route.locale].title : route.page === 'privacy' ? privacyCopy[route.locale].title : route.page ? pages[route.page] : material ? materialDisplayName(material,route.locale) : t.materials} — Tallshift`;
   }, [route, material, t]);
   useLayoutEffect(() => {
     if (navigationTick === 0) return;
@@ -123,7 +121,7 @@ export default function ProductApp({initialUrl}: {initialUrl?: string} = {}) {
       {accountDeleted && <div className="tp-storage-note"><SystemInlineAlert tone="success" announce="polite" title={authCopy[route.locale].deletion.done}/></div>}
       {favorites.unavailable && <div className="tp-storage-note"><SystemInlineAlert tone="warning" title={t.storage}>{t.storageBody}</SystemInlineAlert></div>}
       <Suspense fallback={<p className="tp-loading" role="status">{t.loading}</p>}>
-      {route.notFound || (route.slug && !material) ? <section className="tp-not-found"><h1>{t.notFound}</h1><p>{t.notFoundBody}</p><SystemButton leadingIcon={<SystemIcon name="arrow-left" />} onClick={() => navigate(`/${route.locale}/library`)}>{t.back}</SystemButton></section> : route.page==='home'?<HomePage locale={route.locale} favorites={favorites.ids} onToggleFavorite={toggleFavorite}/>:route.page==='pricing'?<PricingPage locale={route.locale} search={route.search} onSearchChange={searchChanged}/>:route.page==='checkout'?<CheckoutPage locale={route.locale} search={route.search}/>:route.page==='auth'?<AuthPage key={route.authView} locale={route.locale} view={route.authView??'login'} search={route.search} onNavigate={navigate}/>:route.page==='account'?<AccountPage session={session} onRefreshSession={refreshSession} onAccountDeleted={()=>{void finishAccountDeletion();}} locale={route.locale} search={route.search} onSearchChange={searchChanged} favorites={favorites.ids} onToggleFavorite={toggleFavorite}/>:route.page==='privacy'?<PrivacyPage locale={route.locale}/>:route.page==='docs'?<DocsPage locale={route.locale} slug={route.docSlug}/>:material ? hydrated ? <MaterialPage key={material.id} material={material} locale={route.locale} search={route.search} catalogSearch={catalogSearch.current} onSearchChange={searchChanged} saved={favorites.ids.includes(material.id)} onToggleFavorite={() => toggleFavorite(material.id)} /> : <MaterialSummary material={material} locale={route.locale} /> : <CatalogPage locale={route.locale} search={route.search} onSearchChange={searchChanged} onNavigate={navigate} favorites={favorites.ids} onToggleFavorite={toggleFavorite} />}
+      {route.notFound || (route.slug && !material) ? <section className="tp-not-found"><h1>{t.notFound}</h1><p>{t.notFoundBody}</p><SystemButton leadingIcon={<SystemIcon name="arrow-left" />} onClick={() => navigate(`/${route.locale}/library`)}>{t.back}</SystemButton></section> : route.page==='home'?<HomePage locale={route.locale} favorites={favorites.ids} onToggleFavorite={toggleFavorite}/>:route.page==='pricing'?<PricingPage locale={route.locale} search={route.search} onSearchChange={searchChanged}/>:route.page==='auth'?<AuthPage key={route.authView} locale={route.locale} view={route.authView??'login'} search={route.search} onNavigate={navigate}/>:route.page==='account'?<AccountPage session={session} onRefreshSession={refreshSession} onAccountDeleted={()=>{void finishAccountDeletion();}} locale={route.locale} search={route.search} onSearchChange={searchChanged} favorites={favorites.ids} onToggleFavorite={toggleFavorite}/>:route.page==='privacy'?<PrivacyPage locale={route.locale}/>:route.page==='docs'?<DocsPage locale={route.locale} slug={route.docSlug}/>:material ? hydrated ? <MaterialPage key={material.id} material={material} locale={route.locale} search={route.search} catalogSearch={catalogSearch.current} onSearchChange={searchChanged} saved={favorites.ids.includes(material.id)} onToggleFavorite={() => toggleFavorite(material.id)} /> : <MaterialSummary material={material} locale={route.locale} /> : <CatalogPage locale={route.locale} search={route.search} onSearchChange={searchChanged} onNavigate={navigate} favorites={favorites.ids} onToggleFavorite={toggleFavorite} />}
       </Suspense>
     </main>
     <footer className="tp-footer"><div><SystemBrandMark href={`/${route.locale}`} aria-label="Tallshift" /><p>{t.footer}</p></div><div><a href={`/${route.locale}/docs`}>{docsUiCopy[route.locale].title}</a> <a href={`/${route.locale}/privacy`}>{privacyCopy[route.locale].navLabel}</a><p>{t.by}</p><p>React + TypeScript / EN / RU / VI</p></div></footer>

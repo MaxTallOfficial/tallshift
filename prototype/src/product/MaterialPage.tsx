@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { PaidDemoFrame } from './PaidDemoFrame';
+import { PaidDemoVideo } from './PaidDemoVideo';
 import { SystemBadge } from '../foundations/SystemBadge';
 import { SystemButton } from '../foundations/SystemButton';
 import { SystemCheckbox } from '../foundations/SystemCheckbox';
@@ -206,7 +206,7 @@ export function MaterialPage({ material, locale, search, catalogSearch, onSearch
       <SystemSheet open={licenseOpen} onOpenChange={setLicenseOpen} title={t.licenseTitle} description={t.permission} closeLabel={t.close} returnFocusRef={licenseTrigger}><pre className="tp-license-text">{license}</pre></SystemSheet>
       <SystemToastRegion label={t.notifications} dismissLabel={t.close} items={notice ? [{ id: 'material', title: notice, tone: 'success' }] : []} announcement={notice} announcementKey={noticeKey} onDismiss={() => setNotice('')} />
     </> : material.subscriptionPreview ? <section className="tp-subscription" aria-labelledby="material-subscription">
-      <PaidDemoFrame itemId={material.id} locale={locale} label={displayName} offline={t.subscriptionDemoOffline} />
+      <PaidDemoVideo itemId={material.id} locale={locale} label={`${t.subscriptionVideoLabel}: ${displayName}`} description={material.description[locale]} copy={{ badge: t.subscriptionVideoLabel, caption: t.subscriptionVideoCaption, play: t.subscriptionVideoPlay, pause: t.subscriptionVideoPause }} />
       <div className="tp-subscription-copy"><h2 id="material-subscription">{t.subscriptionTitle}</h2><p>{t.subscriptionBody}</p><a className="tp-action-link" href={`/${locale}/library?availability=ready`}>{t.subscriptionAction}<SystemIcon name="arrow-right" /></a></div>
     </section> : <section className="tp-planned"><div className="tp-planned-preview"><MaterialPreview kind={material.preview} locale={locale} /><span>{catalogCopy[locale].illustration}</span></div><div><h2>{t.plannedTitle}</h2><p>{t.plannedBody}</p><a className="tp-action-link" href={`/${locale}/library/state-relay`}>{t.plannedAction}<SystemIcon name="arrow-right" /></a></div></section>}
   </div>;

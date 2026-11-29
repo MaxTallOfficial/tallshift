@@ -2,7 +2,11 @@
 
 **Начать следующий чат:** [передача проекта на 06.11.2026 — состояние, правила, проверки и следующий этап](handoff-2026-11-06.ru.md), затем [промпт следующему агенту на 10.11.2026](next-agent-prompt-2026-11-10.ru.md).
 
-- [Команда агентов Tallshift](agent-team.ru.md) · [Критерии оценки предложений и определение готовности](product-evaluation-criteria.ru.md)
+- [Команда агентов Tallshift](agent-team.ru.md) · [Критерии оценки и определение готовности, редакция 2](product-evaluation-criteria.ru.md)
+- [BETA-17 · Уязвимости Next.js 16.4.2 и обновление до 16.4.5 (26.11.2026)](next-security-update-2026-11-26.ru.md)
+- [BETA-19 · Подпись кнопки A001 без иконок больше не рвётся (26.11.2026)](a001-label-wrap-2026-11-26.ru.md)
+- [Живые демо и авторизация: проверка 26.11.2026](live-demo-auth-check-2026-11-26.ru.md) — 120/120 демо на production и staging, исправление ложной заглушки превью, план сквозной проверки входа
+- [Дорожная карта на 26.11.2026: решения Max Tall, этапы до беты, задачи и вопросы](../roadmap/tallshift-roadmap-2026-11-26.ru.md) — предложение `product-lead`; решения Max Tall от 26.11 записаны внутри, план в целом не утверждён
 
 - [KB-UI-007 · Hallmark: обязательный workflow следующих страниц](hallmark-workflow.ru.md)
 - [Hallmark: аудит безопасности и локальный режим без отправки владельцу](hallmark-security-2026-11-05.ru.md)
@@ -11,6 +15,7 @@
 - [KB-UI-010 · Шапка и понятное имя примера](header-navigation.ru.md)
 - [KB-UI-011 · C001/C002: бесплатные примеры, единая выдача и параллельная работа](starter-examples-and-parallel-work.ru.md)
 - [KB-UI-012 · E001/S003: видимый fallback, диапазоны настроек и составные комплекты](reveal-and-composed-sections.ru.md)
+- [KB-UI-013 · S001/S002/A003/A006: закрытие этапа, комплект выглядит как демо, Hallmark и CSS Modules, выдача Free](free-examples-final-2026-11-26.ru.md)
 
 - [KB-UI-001 · Контекстные размеры кнопок](button-sizing.ru.md)
 - [KB-UI-002 · Иерархия карточки предложения](offer-card-hierarchy.ru.md)

@@ -1,4 +1,5 @@
 import {NextResponse,type NextRequest} from 'next/server';
+import {noindexHeader,searchIndexingOff} from './src/platform/search-indexing.ts';
 export function proxy(request:NextRequest) {
   const nonce=Buffer.from(crypto.randomUUID()).toString('base64');
   let preview='';
@@ -8,6 +9,7 @@ export function proxy(request:NextRequest) {
   const headers=new Headers(request.headers);headers.set('x-nonce',nonce);headers.set('x-tallshift-locale',request.nextUrl.pathname.match(/^\/(en|ru|vi)(?:\/|$)/)?.[1]??'en');headers.set('Content-Security-Policy',csp);
   const response=NextResponse.next({request:{headers}});
   response.headers.set('Content-Security-Policy',csp);
+  if(searchIndexingOff(process.env.SEARCH_INDEXING))response.headers.set('X-Robots-Tag',noindexHeader);
   response.headers.set('Permissions-Policy',`camera=(), microphone=(), geolocation=(), clipboard-read=(), clipboard-write=(self${preview?` "${preview}"`:''})`);
   return response;
 }

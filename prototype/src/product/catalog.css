@@ -87,6 +87,15 @@
  .pc-filter-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:375px) { .pc-filter-row { grid-template-columns:minmax(0,1fr); } }
-.pc-material-meta { order:2;margin-top:16px; }
+.pc-material-meta { order:2;margin-top:auto;padding-top:16px; }
 .pc-material h2 { margin-top:0; }
-.pc-material-action { order:3; }
+.pc-material-action { order:3;margin-top:0; }
+
+/* BETA-25 · planned items: one compact text list below the ready grid, no images or cards. */
+.pc-soon { margin-top:64px;padding-top:32px;border-top:1px solid var(--f-line); }
+.pc-soon h2 { margin:0 0 8px;font-size:20px;line-height:1.3; }
+.pc-soon-count { margin-left:4px;color:var(--f-muted);font-size:14px;font-weight:400; }
+.pc-soon > p { max-width:560px;margin:0 0 20px;color:var(--f-secondary);font-size:14px;line-height:1.6; }
+.pc-soon ul { margin:0;padding:0;list-style:none;columns:2 280px;column-gap:32px; }
+.pc-soon li { display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--f-line);break-inside:avoid;font-size:14px;line-height:1.5; }
+.pc-soon-type { flex:none;color:var(--f-muted);font-size:12px; }

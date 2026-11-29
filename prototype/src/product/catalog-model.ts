@@ -11,6 +11,12 @@ export interface CatalogFilters {
   saved: boolean;
   sort: 'featured' | 'name';
 }
+/**
+ * What the showcase treats as usable today (BETA-25). Other statuses, such as a paid example marked
+ * "in the subscription, soon", are added here so the catalogue and the home page stay consistent.
+ */
+export const readyNow = (material: Material) => material.available;
+
 export const catalogDefaults: CatalogFilters = { q: '', type: 'all', pack: 'all', access: 'all', availability: 'all', saved: false, sort: 'featured' };
 
 export function readCatalogFilters(search: string): CatalogFilters {
@@ -48,12 +54,18 @@ export function filterCatalog(filters: CatalogFilters, favorites: readonly strin
     if (filters.type === 'animation' ? material.type !== 'animation' && material.type !== 'effect' : filters.type !== 'all' && material.type !== filters.type) return false;
     if (filters.pack !== 'all' && !material.packs.includes(filters.pack)) return false;
     if (filters.access !== 'all' && material.access !== filters.access) return false;
-    if (filters.availability === 'ready' && !material.available || filters.availability === 'planned' && material.available) return false;
+    if (filters.availability === 'ready' && !readyNow(material) || filters.availability === 'planned' && readyNow(material)) return false;
     if (filters.saved && !favorites.includes(material.id)) return false;
     const displayNames=(['en','ru','vi'] as const).map(language=>materialDisplayName(material,language));
     const text = catalogSearchText([material.id, material.slug, material.name, ...displayNames, ...Object.values(material.title), ...Object.values(material.description), ...(material.searchAliases ?? [])].join(' '));
     return words.every(word => text.includes(word));
   });
   if (filters.sort === 'name') return matches.sort((left, right) => left.title[locale].localeCompare(right.title[locale], locale));
-  return matches.sort((left, right) => Number(right.available) - Number(left.available) || (left.available ? availableExampleIds.indexOf(left.id) - availableExampleIds.indexOf(right.id) : 0));
+  return matches.sort((left, right) => Number(readyNow(right)) - Number(readyNow(left)) || (readyNow(left) ? availableExampleIds.indexOf(left.id) - availableExampleIds.indexOf(right.id) : 0));
+}
+
+/** Showcase split (BETA-25): ready materials as cards; the rest only as a compact "coming soon" list, never as image cards. */
+export function splitShowcase(filters: CatalogFilters, favorites: readonly string[], locale: Locale, source: readonly Material[] = materials) {
+  const matches = filterCatalog({ ...filters, availability: 'all' }, favorites, locale, source);
+  return { ready: matches.filter(readyNow), soon: matches.filter(material => !readyNow(material)) };
 }

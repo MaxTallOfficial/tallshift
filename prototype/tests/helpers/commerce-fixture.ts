@@ -34,7 +34,7 @@ export const fixtureRecipient = '0:' + 'a'.repeat(64);
 
 export function createCommerceFixture(options: {items?: readonly string[]} = {}) {
   const f = createD1Fixture();
-  for (const file of ['0002_auth.sql', '0003_commerce.sql', '0004_commerce_fulfillment.sql']) f.sqlite.exec(readFileSync(new URL(`../../migrations/${file}`, import.meta.url), 'utf8'));
+  for (const file of ['0002_auth.sql', '0003_commerce.sql', '0004_commerce_fulfillment.sql', '0005_polar_billing.sql']) f.sqlite.exec(readFileSync(new URL(`../../migrations/${file}`, import.meta.url), 'utf8'));
   for (const id of ['buyer', 'other']) f.sqlite.prepare('INSERT INTO auth_user(id,name,email,email_verified,created_at,updated_at) VALUES(?,?,?,1,0,0)').run(id, id, `${id}@example.com`);
   const items = options.items ?? subscriptionPlanItems.all;
   const built = items.map(itemId => release(itemId, '1.0.0', 500));

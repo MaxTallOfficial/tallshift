@@ -37,8 +37,8 @@ export function createAuthStore(db:AuthDatabase,now=()=>Date.now()) {
     async logoutAll(userId:string){await batch([statement('UPDATE auth_user SET auth_version=auth_version+1,updated_at=? WHERE id=?',now(),userId),statement('DELETE FROM auth_session WHERE user_id=?',userId)]);},
     /** Purchase tables present in this database; they may be absent before commerce migrations are applied. */
     async commerceTables(){
-      const rows=await statement("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('commerce_quotes','commerce_orders','ton_invoices') ORDER BY name").all<{name:string}>();
-      return (rows.results??[]).map(row=>row.name).filter((name):name is 'commerce_orders'|'commerce_quotes'|'ton_invoices'=>name==='commerce_orders'||name==='commerce_quotes'||name==='ton_invoices');
+      const rows=await statement("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('commerce_quotes','commerce_orders','ton_invoices','polar_subscriptions') ORDER BY name").all<{name:string}>();
+      return (rows.results??[]).map(row=>row.name).filter((name):name is 'commerce_orders'|'commerce_quotes'|'ton_invoices'|'polar_subscriptions'=>name==='commerce_orders'||name==='commerce_quotes'||name==='ton_invoices'||name==='polar_subscriptions');
     },
     async hasCommerceRecords(userId:string,tables:readonly string[]){
       for(const name of tables)if(await statement(`SELECT 1 FROM ${name} WHERE user_id=? LIMIT 1`,userId).first())return true;

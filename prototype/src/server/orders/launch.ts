@@ -2,8 +2,9 @@ import {createUsdExchangeRate,FxError,type FxPolicy,type FxProvider} from '../pa
 import {CommerceError} from './store.ts';
 import type {CommerceHostDependencies} from './host.ts';
 import {usdtPriceRate,type SubscriptionPlan} from './subscription.ts';
+import {subscriptionPricesUsd} from '../../foundations/pricing-plans.ts';
 
-/** Subscription prices in USDT minor units (cents) by level and paid term in months. */
+/** Subscription prices in cents by level and paid term in months: USD through Polar (since 30.11); the dormant USDT path reads the same numbers. */
 export type SubscriptionPrices = Readonly<Record<SubscriptionPlan, Readonly<Record<number, number>>>>;
 
 /**
@@ -27,7 +28,7 @@ export const commerceLaunchDecisions: Readonly<CommerceLaunchDecisions> = Object
   // Max Tall, 27.11.2026: a monthly subscription, «Product» 16 USDT and «Всё» 39 USDT per month
   // (roadmap decision 26), plus a discounted annual term he asked to set right away: 12 months for
   // the price of 10 — «Product» 160 USDT and «Всё» 390 USDT per year.
-  prices: Object.freeze({product: Object.freeze({1: 1600, 12: 16000}), all: Object.freeze({1: 3900, 12: 39000})}),
+  prices: subscriptionPricesUsd,
   gramFx: null,
 });
 

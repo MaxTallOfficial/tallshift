@@ -46,7 +46,7 @@ test('entitlements report the level and its end date from the server ledger only
     const response = await h.entitlements(new Request(`${origin}/api/v1/me/entitlements`));
     assert.equal(response.status, 200); assert.equal(response.headers.get('cache-control'), 'private, no-store');
     const body = await response.json();
-    assert.deepEqual(body.subscription, {plan: 'product', status: 'active', startsAt: 1010, endsAt, accessUntil: inclusiveUtcDate(endsAt)});
+    assert.deepEqual(body.subscription, {plan: 'product', status: 'active', startsAt: 1010, endsAt, accessUntil: inclusiveUtcDate(endsAt), billing: null});
     assert.equal(body.subscription.accessUntil, '1970-02-01');
     assert.deepEqual(body.items.map((x: {itemId: string}) => x.itemId), ['C003', 'C004', 'E002', 'S004', 'S005', 'S006']);
     assert.equal(body.items[0].releases[0].access, 'available');
@@ -54,7 +54,7 @@ test('entitlements report the level and its end date from the server ledger only
     assert.equal(body.receipts.length, 1); assert.deepEqual([body.receipts[0].subtotalMinor, body.receipts[0].currency, body.receipts[0].plan], [1600, 'USDT', 'product']);
     ctl.session = {userId: 'other', sessionId: 'session-b'};
     const stranger = await (await h.entitlements(new Request(origin))).json();
-    assert.deepEqual([stranger.subscription, stranger.items], [{plan: null, status: 'none'}, []]);
+    assert.deepEqual([stranger.subscription, stranger.items], [{plan: null, status: 'none', billing: null}, []]);
     ctl.session = null; assert.equal((await h.entitlements(new Request(origin))).status, 401);
     ctl.session = {userId: 'buyer', sessionId: 'session-a'};
     // After the paid period: the level and its last day stay visible, nothing is downloadable.

@@ -19,10 +19,14 @@ export const privacyCopy: Record<ProductLocale, PrivacyCopy> = {
     navLabel: 'Какие данные мы храним',
     title: 'Какие данные хранит Tallshift',
     lead: 'Каталог, документация и бесплатные примеры работают без аккаунта. Здесь перечислено, что сохраняется, если вы создаёте аккаунт, сколько это хранится и как удалить аккаунт.',
-    updated: 'Обновлено 27 ноября 2026 года.',
+    updated: 'Обновлено 30 ноября 2026 года.',
     sections: [
       {id: 'without-account', heading: 'Без аккаунта', body: [
         'Избранное хранится только в памяти вашего браузера на этом устройстве (техническое название — localStorage) и не отправляется на сервер Tallshift. Чтобы стереть его, уберите материалы из избранного или очистите данные сайта в настройках браузера.',
+      ]},
+      {id: 'payments', heading: 'Если вы оформляете подписку', body: [
+        'Оплату проводит Polar — платёжный сервис и официальный продавец. Polar получает ваш email и данные карты; мы данных карты не видим.',
+        'Мы храним идентификаторы подписки и покупателя в Polar, тариф, срок, статусы и суммы оплат и возвратов, а также какие платные примеры и когда вы скачивали. Это нужно, чтобы выдавать доступ и разбирать обращения о возвратах.',
       ]},
       {id: 'account-data', heading: 'Что хранится, если вы создали аккаунт', items: [
         {term: 'Email', text: 'Нужен для входа и для писем: подтверждения адреса и смены пароля.'},
@@ -63,10 +67,14 @@ export const privacyCopy: Record<ProductLocale, PrivacyCopy> = {
     navLabel: 'What data we keep',
     title: 'What data Tallshift keeps',
     lead: 'The catalog, documentation and free examples work without an account. This page lists what is stored if you create an account, how long it is kept and how to delete your account.',
-    updated: 'Updated November 27, 2026.',
+    updated: 'Updated November 30, 2026.',
     sections: [
       {id: 'without-account', heading: 'Without an account', body: [
         'Saved items are kept only in your browser’s storage on this device (technically, localStorage) and are not sent to the Tallshift server. To erase them, remove items from Saved or clear this site’s data in your browser settings.',
+      ]},
+      {id: 'payments', heading: 'If you subscribe', body: [
+        'Payments are processed by Polar, the payment service and official seller. Polar receives your email and card details; we never see card details.',
+        'We keep the Polar subscription and customer IDs, your plan and its term, the status and amounts of payments and refunds, and which paid examples you downloaded and when. We need this to grant access and to handle refund requests.',
       ]},
       {id: 'account-data', heading: 'What is stored when you create an account', items: [
         {term: 'Email address', text: 'Used to sign in and for emails that confirm your address or reset your password.'},
@@ -111,6 +119,10 @@ export const privacyCopy: Record<ProductLocale, PrivacyCopy> = {
     sections: [
       {id: 'without-account', heading: 'Khi không có tài khoản', body: [
         'Mục đã lưu chỉ nằm trong bộ nhớ trình duyệt trên thiết bị này (tên kỹ thuật: localStorage) và không được gửi đến máy chủ Tallshift. Để xóa, hãy bỏ các mục khỏi danh sách đã lưu hoặc xóa dữ liệu của trang trong cài đặt trình duyệt.',
+      ]},
+      {id: 'payments', heading: 'Nếu bạn đăng ký thuê bao', body: [
+        'Polar — dịch vụ thanh toán và bên bán chính thức — xử lý thanh toán. Polar nhận email và thông tin thẻ của bạn; chúng tôi không thấy thông tin thẻ.',
+        'Chúng tôi lưu mã thuê bao và mã khách hàng trên Polar, gói và kỳ hạn, trạng thái và số tiền của các khoản thanh toán và hoàn tiền, cũng như bạn đã tải mẫu trả phí nào và khi nào. Điều này cần để cấp quyền truy cập và xử lý yêu cầu hoàn tiền.',
       ]},
       {id: 'account-data', heading: 'Dữ liệu được lưu khi bạn tạo tài khoản', items: [
         {term: 'Email', text: 'Dùng để đăng nhập và nhận email xác nhận địa chỉ hoặc đặt lại mật khẩu.'},

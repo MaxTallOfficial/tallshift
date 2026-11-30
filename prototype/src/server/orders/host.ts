@@ -17,7 +17,17 @@ import {createCommerceStore,CommerceError} from './store.ts';
 import {createCommerceService,type CommerceDependencies} from './service.ts';
 import {createCommerceHttpHandlers} from './http.ts';
 import {createCommerceLedger} from './ledger.ts';
-import {deliveryFlagEnabled,salesFlagsEnabled} from './flags.ts';
+import {deliveryFlagEnabled,polarSalesFlagsEnabled,salesFlagsEnabled} from './flags.ts';
+import {createPolarClient,type PolarClient,type PolarProduct,type PolarServer} from '../polar/client.ts';
+import {createPolarBillingHandlers,createPolarStore} from '../polar/billing.ts';
+
+const polarProductCache=new Map<PolarServer,{at:number;products:PolarProduct[]}>();
+/** Products change rarely; one Polar listing per isolate and five minutes is enough. */
+async function cachedProducts(client:PolarClient,server:PolarServer){
+ const at=Math.floor(Date.now()/1000),hit=polarProductCache.get(server);
+ if(hit&&at-hit.at<300)return hit.products;
+ const products=await client.products();polarProductCache.set(server,{at,products});return products;
+}
 
 /** Required server-only launch dependencies; no fallback price, tax, FX, terms or fabricated release. */
 export interface CommerceHostDependencies {
@@ -32,6 +42,8 @@ export interface CommerceHostOptions {
  storage?:PrivateArtifactStore|null;
  /** Test seam; the real host uses the fixed read-only Toncenter adapter. */
  reader?:{isRecipientActive():Promise<boolean>;readProof(hash:string,asset:'TON'|'USDT'):Promise<TonChainProof>};
+ /** Test seam; the real host builds a fetch client from POLAR_ACCESS_TOKEN and POLAR_SERVER. */
+ polarClient?:PolarClient|null;
  now?:()=>number;
 }
 
@@ -45,7 +57,7 @@ export function createCommerceHost(env:TallshiftCloudflareEnv,host:CommerceHostD
  const session=async(request:Request)=>readAuthSession(request,db);
  const authenticate=async(request:Request)=>{const value=await session(request);return value?{userId:value.user.id}:null;};
  const verifyCsrf=(request:Request)=>requireCsrf(request,auth.origin,auth.secret);
- const limits:Record<string,number>={quote:10,create:10,order:120,status:120,entitlements:120,'download-issue':30,'download-serve':30};
+ const limits:Record<string,number>={quote:10,create:10,order:120,status:120,entitlements:120,'download-issue':30,'download-serve':30,'billing-checkout':10,'billing-change':10,'billing-portal':30};
  const rateLimit=async(request:Request,userId:string,action:string)=>{
   const network=await authStore.limit(`network:commerce:${action}:${request.headers.get('cf-connecting-ip')??'local-unknown'}`,120,600);
   // Downloads use a one-minute window (spec: <=30/min/user); other actions ten minutes.
@@ -60,14 +72,26 @@ export function createCommerceHost(env:TallshiftCloudflareEnv,host:CommerceHostD
  });
  const perRequestInvoices=(request:Request)=>createTonHttpHandlers({service:ton,store:tonStore,config:tonConfig,mainOrigin:auth.origin,authenticate,verifyCsrf,rateLimit:(userId,action)=>rateLimit(request,userId,action),webhookSecret:env.TONAPI_WEBHOOK_SECRET});
  const storage=options.storage!==undefined?options.storage:env.PAID_ARTIFACTS?createR2ArtifactStore(env.PAID_ARTIFACTS):null;
+ // Access comes only from Polar subscriptions (Max Tall, 30.11); the dormant USDT/TON ledger is out of the delivery path.
+ const polarStore=createPolarStore(db);
+ const deliveryLedger={...ledger,accessPeriods:polarStore.accessPeriods,receipts:polarStore.payments,subscriptionDetails:polarStore.details};
  let signer:Promise<DownloadTicketSigner>|null=null;
  const delivery=createDeliveryHttpHandlers({
-  enabled:deliveryFlagEnabled(env)&&storage!==null,mainOrigin:auth.origin,releases,ledger,storage,
+  enabled:deliveryFlagEnabled(env)&&storage!==null,mainOrigin:auth.origin,releases,ledger:deliveryLedger,storage,
   tickets:()=>signer??=createDownloadTickets(auth.secret),
   authenticate:async request=>{const value=await session(request);return value?{userId:value.user.id,sessionId:value.session.id}:null;},
   verifyCsrf,rateLimit,now:options.now,
  });
+ const polarServer:PolarServer=env.POLAR_SERVER==='production'?'production':'sandbox';
+ const polar=options.polarClient!==undefined?options.polarClient:env.POLAR_ACCESS_TOKEN?createPolarClient({server:polarServer,token:env.POLAR_ACCESS_TOKEN}):null;
+ const billing=createPolarBillingHandlers({mainOrigin:auth.origin,store:polarStore,polar,price:host.price,
+  products:async()=>!polar?[]:options.polarClient!==undefined?polar.products():cachedProducts(polar,polarServer),
+  // Sandbox moves no real money; production also needs approved terms and a deliverable paid release.
+  salesOpen:async()=>{if(!polarSalesFlagsEnabled(env)||!polar)return false;if(polarServer==='sandbox')return true;const ready=await host.readiness();return ready.deliveryReady&&ready.sellerTermsReady&&Object.keys(current).length>0;},
+  authenticate:async request=>{const value=await session(request);if(!value)return null;const email=(value.user as {email?:unknown}).email;return {userId:value.user.id,email:typeof email==='string'?email:null};},
+  verifyCsrf,rateLimit,now:options.now});
  return {
+  polar:billing,
   commerce:createCommerceHttpHandlers({service:commerce,mainOrigin:auth.origin,authenticate,verifyCsrf,rateLimit}),
   createInvoice:(request:Request)=>perRequestInvoices(request).createInvoice(request),
   invoiceStatus:(request:Request,id:string)=>perRequestInvoices(request).status(request,id),

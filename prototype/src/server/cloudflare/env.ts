@@ -22,6 +22,14 @@ export interface TallshiftCloudflareEnv {
   COMMERCE_SCHEDULE_BUDGET?: string;
   TONCENTER_API_KEY?: string;
   TONAPI_WEBHOOK_SECRET?: string;
+  /** Card sales through Polar; absent or not "true" means closed. */
+  POLAR_PAYMENTS_ENABLED?: string;
+  /** "production" for live Polar; anything else uses sandbox-api.polar.sh. */
+  POLAR_SERVER?: string;
+  /** Secret (wrangler secret put): organization access token of that Polar environment. */
+  POLAR_ACCESS_TOKEN?: string;
+  /** Secret (wrangler secret put): webhook endpoint secret of that Polar environment. */
+  POLAR_WEBHOOK_SECRET?: string;
 }
 
 /** Node/Vite previews have no Cloudflare bindings and must fail closed at their caller. */

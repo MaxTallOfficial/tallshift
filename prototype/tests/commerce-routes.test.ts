@@ -50,7 +50,7 @@ test('mounted route files only delegate to the server adapter; nothing commerce-
   const files: string[] = [];
   const walk = (dir: string) => {for (const name of readdirSync(dir)) {const path = join(dir, name); if (statSync(path).isDirectory()) walk(path); else files.push(path);}};
   walk(root);
-  assert.equal(files.length, 8);
+  assert.equal(files.length, 12);
   for (const file of files) {
     const source = readFileSync(file, 'utf8');
     assert.match(source, /src\/server\/orders\/routes'/);
@@ -161,19 +161,16 @@ test('SQLite chain: quote -> TON invoice -> scanned hint -> verified payment -> 
     assert.equal(order.status, 'paid'); assert.equal(order.deliveryStatus, 'fulfilled');
     const status = await (await host.invoiceStatus(user.get(`/api/v1/payments/ton/invoices/${invoice.id}`), invoice.id)).json();
     assert.equal(status.paymentStatus, 'paid'); assert.equal(status.deliveryStatus, 'delivered');
+    // The dormant USDT/TON path no longer opens downloads (30.11): access comes only from Polar subscriptions.
     const entitlements = await (await host.delivery.entitlements(user.get('/api/v1/me/entitlements'))).json();
-    assert.deepEqual(entitlements.items.map((x: {itemId: string}) => x.itemId), [...pricingPlanScopes.product].sort());
-    assert.deepEqual([entitlements.subscription.plan, entitlements.subscription.status], ['product', 'active']);
-    const ticket = await (await host.delivery.issue(user.post('/api/v1/downloads', {itemId: 'S004'}))).json();
-    const download = await host.delivery.serve(user.get(ticket.url), ticket.url.split('/').pop());
-    assert.equal(download.status, 200);
-    assert.deepEqual(new Uint8Array(await download.arrayBuffer()), f.objects.get(f.releases.find(r => r.itemId === 'S004')!.objectKey));
+    assert.deepEqual([entitlements.subscription.status, entitlements.items], ['none', []]);
+    assert.equal((await host.delivery.issue(user.post('/api/v1/downloads', {itemId: 'S004'}))).status, 403);
 
     // Replays change nothing; a renewal quote continues from the current end of the paid period.
     report = await runCommerceSchedule(env, {db: f.db, reader, now: () => clock.now});
     assert.deepEqual([(report.scan as {hints: number}).hints, (report.fulfillment as {fulfilled: number}).fulfilled], [0, 0]);
     assert.equal(f.count('commerce_access_periods'), 1); assert.equal(f.count('commerce_receipts'), 1);
     const again = await host.commerce.quote(user.post('/api/v1/checkout-quotes', {plan: 'product', months: 1}, 'quote-2'));
-    assert.equal(again.status, 201); assert.equal((await again.json()).currentAccessEnd, entitlements.subscription.endsAt);
+    assert.equal(again.status, 201); assert.ok((await again.json()).currentAccessEnd > 0);
   } finally {f.sqlite.close();}
 });

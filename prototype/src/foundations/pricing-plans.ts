@@ -6,6 +6,8 @@ export const pricingPlanScopes = {
  product: ['S004','S005','S006','C003','C004','E002'],
  bundle: ['S004','S005','S006','S007','S008','S009','S010','S011','S012','C003','C004','C005','C006','C007','C008','E002','E003','E004','A002','A004','A005','A007','A008'],
 } as const;
+/** Subscription prices in USD cents by level and term in months (Max Tall, 27–30.11.2026); shared by the pricing page and the server. */
+export const subscriptionPricesUsd = Object.freeze({product: Object.freeze({1: 1600, 12: 16000}), all: Object.freeze({1: 3900, 12: 39000})});
 export const pricingPlanTerms = {
  starter:{offerId:'FREE-STARTER',priceMinor:0},
  product:{offerId:'PACK-PRODUCT',priceMinor:1600},

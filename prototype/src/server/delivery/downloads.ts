@@ -1,7 +1,6 @@
 import {inclusiveUtcDate,releaseAccess,validatePaidReleases,type PaidRelease} from './releases.ts';
 import {ArtifactError,type PrivateArtifactStore} from './storage.ts';
 import {downloadTicketSeconds,ticketBinding,type DownloadTicketSigner} from './tickets.ts';
-import type {ReceiptSummary} from '../orders/ledger.ts';
 import {currentAccess,planCovers,type AccessPeriod,type CurrentAccess} from '../orders/subscription.ts';
 
 /**
@@ -15,7 +14,10 @@ import {currentAccess,planCovers,type AccessPeriod,type CurrentAccess} from '../
 export interface DeliveryLedger {
   accessPeriods(userId: string): Promise<AccessPeriod[]>;
   downloadedItems(userId: string): Promise<Set<string>>;
-  receipts(userId: string): Promise<ReceiptSummary[]>;
+  /** Payment history shown as-is in the cabinet (Polar orders). */
+  receipts(userId: string): Promise<readonly object[]>;
+  /** Billing facts of the subscription that grants access now (Polar: interval, renewal date). */
+  subscriptionDetails?(userId: string, now: number): Promise<object | null>;
   revokedReleases(hashes: readonly string[]): Promise<Set<string>>;
   recordDownload(userId: string, itemId: string, releaseSha256: string, outcome: 'issued' | 'served', at: number): Promise<void>;
 }
@@ -102,7 +104,7 @@ export function createDeliveryHttpHandlers(deps: DeliveryDependencies) {
         }));
         const periods = state.periods.map(period => ({orderId: period.orderId, plan: period.plan, kind: period.kind, months: period.months, startsAt: period.startsAt, endsAt: period.endsAt, status: period.status}));
         const receipts = (await deps.ledger.receipts(session.userId)).map(receipt => ({...receipt}));
-        return json({verifiedAt: state.at, subscription: subscription(state.periods, state.access, state.at), items, periods, receipts});
+        return json({verifiedAt: state.at, subscription: {...subscription(state.periods, state.access, state.at), billing: await deps.ledger.subscriptionDetails?.(session.userId, state.at) ?? null}, items, periods, receipts});
       } catch {return failure('TEMPORARILY_UNAVAILABLE', 503);}
     },
     /** POST {itemId, sha256?}: issues a ticket for one release of an item the open level covers. */

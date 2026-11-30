@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { SystemButton } from '../foundations/SystemButton';
 import { SystemIcon } from '../foundations/SystemIcon';
 import type { Locale } from './catalog-data';
-import { paidDemoVideoSize } from './paid-demo-videos';
+import { PAID_DEMO_NARROW_QUERY, paidDemoVideoSize } from './paid-demo-videos';
 
 export interface PaidDemoVideoCopy { badge: string; caption: string; play: string; pause: string }
 
@@ -18,8 +18,19 @@ export function PaidDemoVideo({ itemId, locale, label, description, copy }: { it
   // Once the visitor pauses, a later change of the motion setting must not start the video again.
   const userPaused = useRef(false);
   const descriptionId = useId();
-  const base = `/demo-videos/${itemId.toLowerCase()}-${locale}`;
-  const size = paidDemoVideoSize(itemId, locale);
+  // Phones get their own recording of the phone layout: a scaled-down desktop clip is unreadable at 375 px.
+  const [narrow, setNarrow] = useState(false);
+  const variant = narrow ? 'mobile' : 'desktop';
+  const base = `/demo-videos/${itemId.toLowerCase()}-${locale}${narrow ? '-m' : ''}`;
+  const size = paidDemoVideoSize(itemId, locale, variant);
+
+  useEffect(() => {
+    const query = window.matchMedia(PAID_DEMO_NARROW_QUERY);
+    const apply = () => setNarrow(query.matches);
+    apply();
+    query.addEventListener('change', apply);
+    return () => query.removeEventListener('change', apply);
+  }, []);
 
   useEffect(() => {
     const element = video.current;

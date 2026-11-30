@@ -8,9 +8,11 @@ const root = new URL('../', import.meta.url);
 const videos = new URL('public/demo-videos/', root);
 const locales = ['en', 'ru', 'vi'] as const;
 
-test('every paid example shows a recorded demo in WebM and MP4 with a poster for each locale', () => {
-  for (const id of subscriptionPreviewIds) for (const locale of locales) {
-    const base = `${id.toLowerCase()}-${locale}`;
+const variants = ['', '-m'] as const; // desktop and phone recordings
+
+test('every paid example shows a recorded demo in WebM and MP4 with a poster for each locale, on desktop and phones', () => {
+  for (const id of subscriptionPreviewIds) for (const locale of locales) for (const variant of variants) {
+    const base = `${id.toLowerCase()}-${locale}${variant}`;
     const size = paidDemoVideos[base];
     assert.ok(size && size.width > 0 && size.height > 0 && size.height % 2 === 0, `${base} has even video dimensions`);
     for (const extension of ['webm', 'mp4', 'jpg']) {
@@ -20,7 +22,7 @@ test('every paid example shows a recorded demo in WebM and MP4 with a poster for
       assert.ok(statSync(file).size < 2_000_000, `${base}.${extension} stays under 2 MB`);
     }
   }
-  const expected = new Set(subscriptionPreviewIds.flatMap(id => locales.flatMap(locale => ['webm', 'mp4', 'jpg'].map(extension => `${id.toLowerCase()}-${locale}.${extension}`))));
+  const expected = new Set(subscriptionPreviewIds.flatMap(id => locales.flatMap(locale => variants.flatMap(variant => ['webm', 'mp4', 'jpg'].map(extension => `${id.toLowerCase()}-${locale}${variant}.${extension}`)))));
   assert.deepEqual(readdirSync(videos).filter(name => !name.startsWith('.')).sort(), [...expected].sort(), 'no stray files in the demo video folder');
 });
 
@@ -34,5 +36,6 @@ test('the public site ships recordings, not the paid demo: no iframe, demo origi
   assert.match(player, /loop/);
   assert.match(player, /playsInline/);
   assert.match(player, /prefers-reduced-motion: reduce/);
+  assert.match(player, /PAID_DEMO_NARROW_QUERY/, 'phones get their own recording');
   assert.ok(!existsSync(new URL('src/product/PaidDemoFrame.tsx', root)));
 });
